@@ -4,7 +4,7 @@
  * Tests the HTML to Markdown conversion and JSON extraction utilities
  */
 
-import { describe, it, expect, jest } from '@jest/globals';
+import { describe, it, expect } from '@jest/globals';
 import {
   htmlToMarkdown,
   cleanHtml,
@@ -31,10 +31,11 @@ describe('MarkdownConverter', () => {
       expect(htmlToMarkdown(undefined as any)).toBe('');
     });
 
-    it('should remove images and replace with [Image]', () => {
+    it('should strip base64 images from HTML', () => {
+      // Base64 images are stripped for cleaner email content
       const html = '<img src="data:image/png;base64,abc123" alt="Test">';
       const result = htmlToMarkdown(html);
-      expect(result).toContain('[Image]');
+      expect(result).toBe('');
     });
 
     it('should handle long URLs by simplifying them', () => {

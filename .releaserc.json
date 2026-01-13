@@ -13,7 +13,7 @@
     ],
     [
       "@semantic-release/changelog",
-      { "changelogFile": "CHANGELOG.md" }
+      { "changelogFile": "docs/CHANGELOG.md" }
     ],
 		[
 			"@google/semantic-release-replace-plugin",
@@ -31,7 +31,7 @@
       "@semantic-release/git",
       {
 				"assets": [
-					"CHANGELOG.md",
+					"docs/CHANGELOG.md",
 					"package.json"
 				]
 			}

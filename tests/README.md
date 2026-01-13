@@ -10,16 +10,22 @@ This test suite provides comprehensive testing for the IMAP Enhanced Node, cover
 tests/
 ├── user_cases.md              # User cases and test scenarios documentation
 ├── setup.ts                   # Test utilities and mocks
-├── jest.config.js             # Jest configuration
-├── package.json               # Test dependencies
 ├── global-setup.ts            # Global test setup
 ├── global-teardown.ts         # Global test teardown
-├── test-results-processor.js  # Test results processing
 ├── unit/                      # Unit tests
 │   ├── SearchFieldParameters.test.ts
 │   └── MarkdownConverter.test.ts
-└── integration/               # Integration tests
-    └── EmailOperations.test.ts
+├── integration/               # Integration tests
+│   └── EmailOperations.test.ts
+└── manual/                    # Manual test scripts (JS)
+    ├── test-gmail-specific.js
+    ├── test-multi-provider.js
+    ├── test-n8n-node-behavior.js
+    └── ...
+
+scripts/                       # Build and test scripts (root level)
+├── run-tests.js               # Test runner script
+└── test-results-processor.js  # Test results processing
 ```
 
 ## Running Tests
