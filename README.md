@@ -5,7 +5,7 @@ This is an enhanced n8n community node that adds support for [IMAP](https://en.w
 * [Installation](#installation)  
 * [Operations](#operations)  
 * [Credentials](#credentials)
-* [Version history](CHANGELOG.md)
+* [Version history](docs/CHANGELOG.md)
 
 ## Installation
 
@@ -111,8 +111,20 @@ Example filter expression:
 
 ## Credentials
 
-Currently, this node supports only basic authentication (username and password).  
-OAuth2 authentication is not supported yet.  
+Currently, this node supports only basic authentication (username and password).
+OAuth2 authentication is not supported yet.
 
 > NOTE: You can reuse core [N8N IMAP Trigger node](https://docs.n8n.io/integrations/builtin/credentials/imap/) credentials for this node.
+
+## Development
+
+For local development without publishing to npm, use the Docker setup:
+
+```bash
+npm run docker:dev           # Build node + start n8n with custom node
+npm run docker:dev:reload    # Rebuild after code changes (fast)
+npm run docker:logs          # View logs
+```
+
+See [scripts/README.md](scripts/README.md) for full documentation.
 

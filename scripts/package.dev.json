@@ -1,0 +1,27 @@
+{
+  "name": "n8n-nodes-imap-enhanced-dev",
+  "version": "0.0.0-dev",
+  "description": "[DEV] Enhanced IMAP node - development version",
+  "keywords": [
+    "n8n-community-node-package"
+  ],
+  "license": "MIT",
+  "main": "index.js",
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "credentials": [
+      "dist/credentials/ImapCredentials.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/Imap/ImapEnhanced.node.js"
+    ]
+  },
+  "dependencies": {
+    "imap": "^0.8.19",
+    "imapflow": "^1.0.188",
+    "js-yaml": "^4.1.0",
+    "mailparser": "^3.7.3",
+    "node-html-markdown": "^1.3.0",
+    "nodemailer": "^6.10.1"
+  }
+}

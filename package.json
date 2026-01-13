@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-imap-enhanced",
-  "version": "2.18.11",
+  "version": "2.18.12",
   "description": "Enhanced IMAP node with custom labels support, limit parameters, and structured email fields for n8n workflows.",
   "keywords": [
     "n8n-community-node-package"
@@ -19,28 +19,21 @@
   "scripts": {
     "build": "tsc && gulp build:icons",
     "dev": "tsc --watch",
-    "run-dev": "npm run build && cross-env N8N_LOG_LEVEL=debug n8n start",
-    "run-dev-tunnel": "npm run build && cross-env N8N_LOG_LEVEL=debug n8n start --tunnel",
     "format": "prettier nodes credentials --write",
     "lint": "eslint nodes credentials package.json",
     "lintfix": "eslint nodes credentials package.json --fix",
     "prepublishOnly": "npm run build && npm run lint -c .eslintrc.prepublish.js nodes credentials package.json",
     "semantic-release": "semantic-release",
-    "test": "cd tests && npm test",
+    "test": "npx jest",
     "test:unit": "npx jest tests/unit",
-    "test:integration": "npx jest tests/integration",
-    "test:coverage": "npx jest --coverage",
+    "test:tencent": "npx jest Tencent --silent",
     "test:watch": "npx jest --watch",
-    "test:ci": "npx jest --ci --coverage --watchAll=false",
-    "test:debug": "npx jest --detectOpenHandles --forceExit",
-    "test:run": "node run-tests.js",
-    "test:fetchone": "node test-fetchone-uid-parameter.js",
-    "test:n8n": "node test-n8n-node-behavior.js",
-    "test:regression": "node test-regression-fetchone-uid.js",
-    "test:multi": "node test-multi-provider.js",
-    "test:jest": "npx jest",
-    "test:jest:integration": "npx jest tests/integration",
-    "test:jest:unit": "npx jest tests/unit"
+    "docker": "./scripts/docker-dev.sh dev",
+    "docker:reload": "./scripts/docker-dev.sh dev:reload",
+    "docker:restart": "./scripts/docker-dev.sh dev:restart",
+    "docker:upgrade": "./scripts/docker-dev.sh dev:upgrade",
+    "docker:stop": "./scripts/docker-dev.sh dev:stop",
+    "docker:logs": "./scripts/docker-dev.sh logs"
   },
   "files": [
     "dist"
