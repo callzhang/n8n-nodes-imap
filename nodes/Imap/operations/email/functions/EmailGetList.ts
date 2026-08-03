@@ -543,6 +543,16 @@ export const getEmailsListOperation: IResourceOperationDef = {
       item_json.uid = email.uid;
       item_json.mailboxPath = (email as any).mailboxPath; // Include mailbox path from the email object
 
+      // Unique message ID (RFC 8474 OBJECTID, or Gmail's X-GM-MSGID via the
+      // X-GM-EXT-1 extension) — imapflow populates this automatically
+      // whenever the server supports either extension, no extra fetch flag
+      // needed. Without it, callers have no reliable way to build a direct
+      // permalink to the message (e.g. Gmail's #all/<id> URL) and have to
+      // fall back to a #search/rfc822msgid: query instead.
+      if (email.emailId) {
+        item_json.emailId = email.emailId;
+      }
+
       // Always include envelope data
       if (email.envelope) {
         item_json.envelope = email.envelope;
