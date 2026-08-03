@@ -290,7 +290,7 @@ export const getEmailsListOperation: IResourceOperationDef = {
           context.logger?.info(`Searching with criteria: ${JSON.stringify(searchObject)}`);
 
           try {
-            searchResults = await client.search(searchObject);
+            searchResults = await client.search(searchObject, { uid: true });
 
             if (!searchResults || searchResults === undefined) {
               // Server search returned undefined, treat as failure and fall back to client-side
